@@ -1,0 +1,32 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+# .vscode/
+*.iml
+*.swp
+*.swo
+
+# Backend
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Database
+*.db
+*.sqlite
+
+# OS
+Thumbs.db

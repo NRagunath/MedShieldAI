@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medshield-config
+  namespace: medshield
+data:
+  # Database Configuration
+  POSTGRES_DB: "medshield"
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  
+  # Redis Configuration
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  
+  # Application Configuration
+  SPRING_PROFILES_ACTIVE: "production"
+  SERVER_PORT: "8080"
+  
+  # JPA Configuration
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "validate"
+  SPRING_JPA_SHOW_SQL: "false"
+  
+  # Flyway Configuration
+  SPRING_FLYWAY_ENABLED: "true"
+  SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+  
+  # Cache Configuration
+  SPRING_CACHE_TYPE: "redis"
+  SPRING_CACHE_REDIS_TIME_TO_LIVE: "3600000"
+  
+  # CORS Configuration
+  CORS_ALLOWED_ORIGINS: "https://medshield.example.com,https://www.medshield.example.com"
+  
+  # Logging Configuration
+  LOGGING_LEVEL_ROOT: "INFO"
+  LOGGING_LEVEL_COM_MEDSHIELD: "INFO"
+  
+  # Actuator Configuration
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,metrics,prometheus"
+  MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS: "when-authorized"
+  
+  # OpenAI Configuration
+  OPENAI_API_URL: "https://api.openai.com/v1/chat/completions"
+  OPENAI_MODEL: "gpt-4"
+  
+  # Jitsi Configuration
+  JITSI_DOMAIN: "meet.jit.si"
+  
+  # Security Configuration
+  SECURITY_ACCOUNT_LOCKOUT_MAX_ATTEMPTS: "5"
+  SECURITY_ACCOUNT_LOCKOUT_DURATION_MINUTES: "30"
+  SECURITY_RATE_LIMIT_ENABLED: "true"
+  SECURITY_RATE_LIMIT_DEFAULT_LIMIT: "100"
+  SECURITY_RATE_LIMIT_DEFAULT_WINDOW_SECONDS: "60"
+  
+  # Session Configuration
+  SERVER_SERVLET_SESSION_TIMEOUT: "30m"
+  SERVER_SERVLET_SESSION_COOKIE_HTTP_ONLY: "true"
+  SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+  SERVER_SERVLET_SESSION_COOKIE_SAME_SITE: "strict"

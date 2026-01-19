@@ -1,0 +1,157 @@
+{
+    "dashboard": {
+        "title": "MedShieldAI Application Metrics",
+        "tags": [
+            "medshield",
+            "application"
+        ],
+        "timezone": "browser",
+        "refresh": "30s",
+        "panels": [
+            {
+                "id": 1,
+                "title": "Request Rate",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "rate(http_server_requests_seconds_count{namespace=\"medshield\"}[5m])",
+                        "legendFormat": "{{method}} {{uri}}"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 0
+                }
+            },
+            {
+                "id": 2,
+                "title": "Response Time (95th percentile)",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "histogram_quantile(0.95, rate(http_server_requests_seconds_bucket{namespace=\"medshield\"}[5m]))",
+                        "legendFormat": "{{method}} {{uri}}"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 0
+                }
+            },
+            {
+                "id": 3,
+                "title": "Error Rate",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "rate(http_server_requests_seconds_count{namespace=\"medshield\",status=~\"5..\"}[5m])",
+                        "legendFormat": "{{method}} {{uri}} - {{status}}"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 8
+                }
+            },
+            {
+                "id": 4,
+                "title": "Active Pods",
+                "type": "stat",
+                "targets": [
+                    {
+                        "expr": "count(kube_pod_status_phase{namespace=\"medshield\",phase=\"Running\"})",
+                        "legendFormat": "Running Pods"
+                    }
+                ],
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 12,
+                    "y": 8
+                }
+            },
+            {
+                "id": 5,
+                "title": "CPU Usage",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "rate(container_cpu_usage_seconds_total{namespace=\"medshield\"}[5m])",
+                        "legendFormat": "{{pod}}"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 16
+                }
+            },
+            {
+                "id": 6,
+                "title": "Memory Usage",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "container_memory_usage_bytes{namespace=\"medshield\"}",
+                        "legendFormat": "{{pod}}"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 16
+                }
+            },
+            {
+                "id": 7,
+                "title": "Database Connection Pool",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "hikaricp_connections_active{namespace=\"medshield\"}",
+                        "legendFormat": "Active Connections"
+                    },
+                    {
+                        "expr": "hikaricp_connections_idle{namespace=\"medshield\"}",
+                        "legendFormat": "Idle Connections"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 24
+                }
+            },
+            {
+                "id": 8,
+                "title": "JVM Heap Usage",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "jvm_memory_used_bytes{namespace=\"medshield\",area=\"heap\"}",
+                        "legendFormat": "Used Heap"
+                    },
+                    {
+                        "expr": "jvm_memory_max_bytes{namespace=\"medshield\",area=\"heap\"}",
+                        "legendFormat": "Max Heap"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 24
+                }
+            }
+        ]
+    }
+}
